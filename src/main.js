@@ -13,7 +13,7 @@ const camera = new THREE.PerspectiveCamera(
   1000
 )
 
-camera.position.set(3, 3, 5)
+camera.position.set(0, 3, 5)
 camera.lookAt(0, 0, 0)
 
 // 创建渲染器
@@ -21,6 +21,9 @@ const renderer = new THREE.WebGLRenderer()
 
 //开启阴影计算
 renderer.shadowMap.enabled = true
+
+//设置 PCF 阴影过滤
+renderer.shadowMap.type = THREE.PCFShadowMap
 
 renderer.setSize(window.innerWidth, window.innerHeight)
 
@@ -59,8 +62,23 @@ scene.add(light)
 //创建方向光
 const directionalLight = new THREE.DirectionalLight(0xffffff, 2)
 directionalLight.position.set(5, 5, 5)
+
 //允许方向光投射阴影
 directionalLight.castShadow = true
+
+//设置阴影贴图分辨率
+directionalLight.shadow.mapSize.width = 1024
+directionalLight.shadow.mapSize.height = 1024
+
+//设置阴影相机范围
+directionalLight.shadow.camera.left = -5
+directionalLight.shadow.camera.right = 5
+directionalLight.shadow.camera.top = 5
+directionalLight.shadow.camera.bottom = -5
+
+//调整阴影偏移
+directionalLight.shadow.bias = -0.0001
+
 scene.add(directionalLight)
 
 
@@ -106,7 +124,7 @@ function animate() {
   // 获取两帧之间经过的时间（秒）
   const deltaTime = timer.getDelta()
 
-  // 设置每秒旋转速度（弧度/秒）
+  // 设置每秒旋转速度 
   const rotationSpeed = 1
 
   // 根据时间差更新旋转角度
