@@ -2,10 +2,10 @@
 import './style.css'
 import * as THREE from 'three'
 
-// 1. 创建场景
+// 创建场景
 const scene = new THREE.Scene()
 
-// 2. 创建相机
+// 创建相机
 const camera = new THREE.PerspectiveCamera(
   75,
   window.innerWidth / window.innerHeight,
@@ -13,40 +13,90 @@ const camera = new THREE.PerspectiveCamera(
   1000
 )
 
-camera.position.z = 5
+camera.position.set(3, 3, 5)
+camera.lookAt(0, 0, 0)
 
-// 3. 创建渲染器
+// 创建渲染器
 const renderer = new THREE.WebGLRenderer()
+
+//开启阴影计算
+renderer.shadowMap.enabled = true
 
 renderer.setSize(window.innerWidth, window.innerHeight)
 
 document.querySelector('#app').appendChild(renderer.domElement)
 
-// 4. 创建几何体
+// 创建几何体
 const geometry = new THREE.BoxGeometry(1, 1, 1)
 
-// 5. 创建材质
-const material = new THREE.MeshBasicMaterial({ 
-  color: 0x008000 
+// 创建材质
+const material = new THREE.MeshStandardMaterial({
+  color: 0x008000,
+  roughness: 0.5,
+  metalness: 0.1
 })
 
-// 6. 创建网格对象
+// 创建网格对象
 const cube = new THREE.Mesh(geometry, material)
 
-cube.position.set(1, 1, 1)
+//允许立方体投射阴影
+cube.castShadow = true
+
+cube.position.set(0, 0, 0)
 cube.rotation.x = Math.PI / 4
 cube.rotation.y = Math.PI / 4
 
 cube.scale.set(1.5, 1.5, 1.5)
 
-// 7. 将立方体添加到场景中
+// 将立方体添加到场景中
 scene.add(cube)
+
+
+// 创建环境光
+const light = new THREE.AmbientLight(0xffffff, 1)
+scene.add(light)
+
+//创建方向光
+const directionalLight = new THREE.DirectionalLight(0xffffff, 2)
+directionalLight.position.set(5, 5, 5)
+//允许方向光投射阴影
+directionalLight.castShadow = true
+scene.add(directionalLight)
+
+
+// 创建地面几何体
+const groundGeometry = new THREE.PlaneGeometry(10, 10)
+
+// 创建地面材质
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0x808080,
+  roughness: 0.8,
+  metalness: 0
+})
+
+// 创建地面网格对象
+const ground = new THREE.Mesh(
+  groundGeometry,
+  groundMaterial
+)
+
+//将地面旋转为水平面
+ground.rotation.x = -Math.PI / 2
+
+//设置地面高度
+ground.position.y = -1.5
+
+//允许地面接收阴影
+ground.receiveShadow = true
+
+//将地面添加到场景中
+scene.add(ground)
 
 // 创建时钟，用于计算动画时间差
 const timer = new THREE.Timer()
 timer.connect(document)
 
-// 8. 创建动画循环
+// 创建动画循环
 function animate() {
   requestAnimationFrame(animate)
 
