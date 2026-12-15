@@ -42,13 +42,28 @@ cube.scale.set(1.5, 1.5, 1.5)
 // 7. 将立方体添加到场景中
 scene.add(cube)
 
+// 创建时钟，用于计算动画时间差
+const timer = new THREE.Timer()
+timer.connect(document)
+
 // 8. 创建动画循环
 function animate() {
   requestAnimationFrame(animate)
 
-  // 每帧增加立方体的旋转角度
-  cube.rotation.x += 0.01
-  cube.rotation.y += 0.01
+  //更新计时器
+  timer.update()
+
+  // 获取两帧之间经过的时间（秒）
+  const deltaTime = timer.getDelta()
+
+  // 设置每秒旋转速度（弧度/秒）
+  const rotationSpeed = 1
+
+  // 根据时间差更新旋转角度
+  cube.rotation.x += rotationSpeed * deltaTime
+  cube.rotation.y += rotationSpeed * deltaTime
+
+  //根据相机角度重新渲染场景
   renderer.render(scene, camera)
 }
 
