@@ -2,4 +2,4 @@
 import './style.css'
 
 // 运行当前选中的 Three.js 练习
-import './examples/09-pyramid.js'
+import './examples/10-uv-mapping.js'

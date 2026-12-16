@@ -58,9 +58,9 @@ geometry.setIndex(indices)
 // 定义纹理坐标
 const uvs = new Float32Array([
   0, 0,  // 顶点 0: 左上角
-  0, 2,  // 顶点 1: 左下角
-  2, 2,  // 顶点 2: 右下角
-  2, 0   // 顶点 3: 右上角
+  0, 1,  // 顶点 1: 左下角
+  1, 1,  // 顶点 2: 右下角
+  1, 0   // 顶点 3: 右上角
 ])
 
 // 设置 UV 属性
@@ -104,11 +104,11 @@ const mesh = new THREE.Mesh(geometry, material)
 //允许立方体投射阴影
 mesh.castShadow = true
 
-mesh.position.set(0, 0, 0)
+mesh.position.set(0, 1, 0)
 mesh.rotation.x = Math.PI
 mesh.rotation.y = Math.PI
 
-mesh.scale.set(1, 1, 1)
+mesh.scale.set(2, 2, 2)
 
 // 将立方体添加到场景中
 scene.add(mesh)
