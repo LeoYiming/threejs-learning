@@ -30,7 +30,7 @@ renderer.setSize(window.innerWidth, window.innerHeight)
 document.querySelector('#app').appendChild(renderer.domElement)
 
 // 创建几何体
-const geometry = new THREE.BoxGeometry(1, 1, 1)
+const geometry = new THREE.TorusGeometry(1, 0.2, 32, 160)
 
 // 创建材质
 const material = new THREE.MeshStandardMaterial({
@@ -40,19 +40,19 @@ const material = new THREE.MeshStandardMaterial({
 })
 
 // 创建网格对象
-const cube = new THREE.Mesh(geometry, material)
+const mesh = new THREE.Mesh(geometry, material)
 
 //允许立方体投射阴影
-cube.castShadow = true
+mesh.castShadow = true
 
-cube.position.set(0, 0, 0)
-cube.rotation.x = Math.PI / 4
-cube.rotation.y = Math.PI / 4
+mesh.position.set(0, 0, 0)
+mesh.rotation.x = Math.PI / 4
+mesh.rotation.y = Math.PI / 4
 
-cube.scale.set(1.5, 1.5, 1.5)
+mesh.scale.set(1.5, 1.5, 1.5)
 
 // 将立方体添加到场景中
-scene.add(cube)
+scene.add(mesh)
 
 
 // 创建环境光
@@ -128,8 +128,8 @@ function animate() {
   const rotationSpeed = 1
 
   // 根据时间差更新旋转角度
-  cube.rotation.x += rotationSpeed * deltaTime
-  cube.rotation.y += rotationSpeed * deltaTime
+  mesh.rotation.x += rotationSpeed * deltaTime
+  mesh.rotation.y += rotationSpeed * deltaTime
 
   //根据相机角度重新渲染场景
   renderer.render(scene, camera)
