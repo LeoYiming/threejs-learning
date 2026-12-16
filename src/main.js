@@ -29,8 +29,25 @@ renderer.setSize(window.innerWidth, window.innerHeight)
 
 document.querySelector('#app').appendChild(renderer.domElement)
 
-// 创建几何体
-const geometry = new THREE.TorusGeometry(1, 0.2, 32, 160)
+
+// 创建自定义缓冲几何体
+const geometry = new THREE.BufferGeometry()
+
+// 定义三个顶点的三维坐标
+const positions = new Float32Array([
+   0,  1, 0,  // 顶点 A
+  -1, -1, 0,  // 顶点 B
+   1, -1, 0   // 顶点 C
+])
+
+// 将顶点坐标设置为几何体的位置属性
+geometry.setAttribute(
+  'position',
+  new THREE.BufferAttribute(positions, 3)
+)
+
+// 根据顶点计算法线
+geometry.computeVertexNormals()
 
 // 创建材质
 const material = new THREE.MeshStandardMaterial({
