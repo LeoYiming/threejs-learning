@@ -76,7 +76,9 @@ geometry.computeVertexNormals()
 const textureLoader = new THREE.TextureLoader()
 
 //加载纹理图片
-const texture = textureLoader.load('./textures/test.jpg')
+const texture = textureLoader.load(
+  `${import.meta.env.BASE_URL}textures/test.jpg`
+)
 
 // 设置水平方向的纹理重复方式
 texture.wrapS = THREE.RepeatWrapping
